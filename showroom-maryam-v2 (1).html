@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Showroom Maryam — Семья мусульманок, где мы растём вместе</title>
+    
+    <meta name="description" content="Экосистема для мусульманок: качественная одежда от дагестанского производителя, уютное сообщество и Club 127 для автоматизации бизнеса через ИИ">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Brand Colors */
+            --blue-primary: #70A9DA;
+            --blue-light: #A8D5F5;
+            --blue-lighter: #E8F4F8;
+            --blue-soft: #B8D9F0;
+            
+            --beige: #FBFEFB;
+            --beige-dark: #F5F5F0;
+            --white: #FFFFFF;
+            
+            --footer-dark: #333333;
+            --gray-dark: #2C3E50;
+            --gray: #555555;
+            --gray-light: #888888;
+            --gray-lighter: #E0E0E0;
+            
+            /* Typography - reduced by 25% total */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --font-xl: 2.175rem;     /* was 2.9rem */
+            --font-lg: 1.688rem;     /* was 2.25rem */
+            --font-md: 1.2rem;       /* was 1.6rem */
+            --font-base: 1.2rem;     /* was 1.6rem */
+            --font-sm: 1.125rem;     /* was 1.5rem */
+            --font-xs: 1.05rem;      /* was 1.4rem */
+            
+            /* Spacing */
+            --spacing-xs: 8px;
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --spacing-lg: 40px;
+            --spacing-xl: 80px;
+            --spacing-2xl: 120px;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 12px; /* reduced by 25% from 16px */
+        }
+        
+        body {
+            font-family: var(--font-body);
+            font-size: var(--font-base);
+            line-height: 1.7;
+            color: var(--gray);
+            background-color: var(--beige);
+            overflow-x: hidden;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--gray-dark);
+            line-height: 1.3;
+            letter-spacing: 0.5px;
+        }
+        
+        h1 {
+            font-size: clamp(1.5rem, 3.2vw, var(--font-xl));
+        }
+        
+        h2 {
+            font-size: clamp(1.2rem, 2.4vw, var(--font-lg));
+        }
+        
+        h3 {
+            font-size: clamp(1rem, 1.8vw, var(--font-md));
+        }
+        
+        p {
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        /* Section Spacing */
+        .section {
+            padding: var(--spacing-xl) 0;
+        }
+        
+        .section-lg {
+            padding: var(--spacing-2xl) 0;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: var(--font-body);
+            text-decoration: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            border: 2px solid var(--blue-primary);
+            background: transparent;
+            color: var(--blue-primary);
+        }
+        
+        .btn:hover {
+            background: var(--blue-primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(112, 169, 218, 0.3);
+        }
+        
+        .btn-primary {
+            background: var(--blue-primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--blue-soft);
+            border-color: var(--blue-soft);
+        }
+        
+        .btn-large {
+            padding: 14px 30px;
+            font-size: 1.125rem;
+        }
+        
+        /* Welcome Overlay */
+        #greeting-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(112, 169, 218, 0.96) 0%, rgba(168, 213, 245, 0.96) 100%);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            transition: opacity var(--transition-slow);
+        }
+        
+        .greeting-text {
+            font-family: 'Times New Roman', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+            line-height: 1.6;
+            padding: 40px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--blue-primary);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .logo-text {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--gray-dark);
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            color: var(--blue-primary);
+            transition: all var(--transition-normal);
+        }
+        
+        .social-links a:hover {
+            color: var(--blue-soft);
+            transform: scale(1.15);
+        }
+        
+        .social-links svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 30px;
+            height: 30px;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--blue-primary);
+            transition: all var(--transition-normal);
+            border-radius: 2px;
+        }
+        
+        .menu-btn:hover span {
+            background: var(--blue-soft);
+        }
+        
+        /* Navigation Menu */
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 320px;
+            height: 100vh;
+            background: white;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+            transition: right var(--transition-normal);
+            z-index: 9999;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .nav-menu.active {
+            right: 0;
+        }
+        
+        .nav-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray);
+            line-height: 1;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-close:hover {
+            color: var(--blue-primary);
+        }
+        
+        .nav-menu h3 {
+            color: var(--blue-primary);
+            margin-bottom: 30px;
+            margin-top: 40px;
+            font-size: 1.3rem;
+        }
+        
+        .nav-menu ul {
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-bottom: 16px;
+        }
+        
+        .nav-menu a {
+            color: var(--gray-dark);
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: color var(--transition-normal);
+            display: block;
+            padding: 8px 0;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--blue-primary);
+            padding-left: 8px;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--beige) 0%, var(--blue-lighter) 100%);
+            padding: var(--spacing-2xl) 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero-content h1 {
+            color: var(--blue-primary);
+            margin-bottom: var(--spacing-lg);
+            font-size: 2rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-dark);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.6;
+        }
+        
+        .hero-lead {
+            font-size: 1.05rem;
+            color: var(--gray);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.7;
+        }
+        
+        .scroll-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--blue-primary);
+            font-size: 0.95rem;
+            margin-top: var(--spacing-md);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        /* Timeline Section */
+        .timeline-section {
+            background: var(--white);
+        }
+        
+        .timeline-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .timeline-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+        
+        .timeline-header p {
+            font-size: 1.05rem;
+            color: var(--gray);
+        }
+        
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding: 40px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--blue-primary), var(--blue-light));
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .timeline-content {
+            width: 45%;
+            background: var(--beige);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all var(--transition-normal);
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .timeline-year {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--blue-primary);
+            margin-bottom: 12px;
+            font-family: var(--font-heading);
+        }
+        
+        .timeline-content h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            color: var(--gray-dark);
+        }
+        
+        .timeline-content p {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--blue-primary);
+            border: 4px solid white;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 4px var(--blue-lighter);
+        }
+        
+        .timeline-cta {
+            text-align: center;
+            margin-top: var(--spacing-lg);
+        }
+        
+        /* Carousel Section */
+        .carousel-section {
+            background: var(--beige);
+            padding: var(--spacing-xl) 0;
+            overflow: hidden;
+        }
+        
+        .carousel-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .carousel-header h2 {
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+        }
+        
+        .carousel-subtitle {
+            font-size: 1.05rem;
+            color: var(--gray);
+        }
+        
+        .carousel-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            cursor: grab;
+        }
+        
+        .carousel-wrapper:active {
+            cursor: grabbing;
+        }
+        
+        .carousel-track {
+            display: flex;
+            gap: 20px;
+            animation: scroll 40s linear infinite;
+        }
+        
+        .carousel-track:hover {
+            animation-play-state: paused;
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .carousel-item {
+            flex: 0 0 320px;
+            height: 400px;
+            background: var(--blue-lighter);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue-primary);
+            font-size: 1rem;
+            transition: all var(--transition-normal);
+        }
+        
+        .carousel-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        /* Community Section */
+        .community-section {
+            background: linear-gradient(135deg, var(--blue-lighter) 0%, var(--white) 100%);
+        }
+        
+        .community-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .community-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+        
+        .community-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray-dark);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .community-intro {
+            font-size: 1.05rem;
+            color: var(--gray);
+        }
+        
+        .community-features {
+            max-width: 900px;
+            margin: 0 auto var(--spacing-xl);
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .community-feature {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--gray-lighter);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        
+        .community-feature:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .community-feature:first-child {
+            padding-top: 0;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+        
+        .feature-content {
+            flex: 1;
+        }
+        
+        .feature-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--blue-primary);
+            margin-bottom: 8px;
+        }
+        
+        .feature-text {
+            color: var(--gray);
+            font-style: italic;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .community-cta {
+            text-align: center;
+        }
+        
+        /* Clothing Carousel Section */
+        .clothing-section {
+            background: var(--white);
+        }
+        
+        .clothing-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .clothing-header h2 {
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+        }
+        
+        .clothing-header p {
+            font-size: 1.05rem;
+            color: var(--gray);
+        }
+        
+        .clothing-note {
+            font-size: 1.05rem;
+            color: var(--gray);
+            text-align: center;
+            margin-top: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .clothing-cta {
+            text-align: center;
+        }
+        
+        /* How to Order Section */
+        .order-section {
+            background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-light) 100%);
+            color: white;
+        }
+        
+        .order-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .order-header h2 {
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .order-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .order-step {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--blue-lighter);
+            color: var(--blue-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0 auto 20px;
+        }
+        
+        .step-title {
+            color: var(--blue-primary);
+            margin-bottom: 12px;
+            font-size: 1.15rem;
+        }
+        
+        .step-text {
+            color: var(--gray);
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+        
+        .step-link {
+            color: var(--blue-primary);
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all var(--transition-normal);
+        }
+        
+        .step-link:hover {
+            color: var(--blue-soft);
+        }
+        
+        .order-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .order-buttons .btn {
+            border-color: white;
+            color: white;
+        }
+        
+        .order-buttons .btn:hover {
+            background: white;
+            color: var(--blue-primary);
+        }
+        
+        .order-buttons .btn-primary {
+            background: white;
+            color: var(--blue-primary);
+            border-color: white;
+        }
+        
+        .order-buttons .btn-primary:hover {
+            background: rgba(255,255,255,0.9);
+        }
+        
+        /* Ecosystem Section */
+        .ecosystem-section {
+            background: var(--beige);
+        }
+        
+        .ecosystem-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .ecosystem-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+        
+        .ecosystem-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+        
+        .ecosystem-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto var(--spacing-lg);
+        }
+        
+        .ecosystem-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ecosystem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue-primary), var(--blue-light));
+        }
+        
+        .ecosystem-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 45px rgba(0,0,0,0.18);
+        }
+        
+        .card-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-light));
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .card-title {
+            color: var(--gray-dark);
+            margin-bottom: 16px;
+            font-size: 1.35rem;
+            line-height: 1.4;
+        }
+        
+        .card-subtitle {
+            font-size: 1rem;
+            color: var(--gray);
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .card-price {
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--blue-primary);
+            margin: 30px 0;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        
+        .card-price-period {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 400;
+        }
+        
+        .card-features {
+            list-style: none;
+            margin: 24px 0;
+        }
+        
+        .card-features li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            color: var(--gray);
+            line-height: 1.7;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--beige);
+        }
+        
+        .card-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .card-features li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+            top: 12px;
+        }
+        
+        .card-ideal {
+            background: linear-gradient(135deg, var(--blue-lighter), var(--beige));
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            font-size: 0.95rem;
+            border-left: 4px solid var(--blue-primary);
+        }
+        
+        .card-button {
+            width: 100%;
+            margin-top: 10px;
+            font-size: 1.1rem;
+            padding: 16px;
+            font-weight: 600;
+        }
+        
+        .card-installment {
+            text-align: center;
+            color: var(--gray-light);
+            margin-top: 20px;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-lighter);
+        }
+        
+        .ecosystem-divider {
+            text-align: center;
+            padding: 40px 0;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--gray-dark);
+            line-height: 1.5;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .ecosystem-warning {
+            color: var(--blue-primary);
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            background: var(--white);
+        }
+        
+        .faq-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .faq-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+        
+        .faq-subtitle {
+            font-size: 1.05rem;
+            color: var(--gray);
+        }
+        
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-category {
+            margin-bottom: 40px;
+        }
+        
+        .faq-category-title {
+            color: var(--blue-primary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--blue-lighter);
+            font-size: 1.3rem;
+        }
+        
+        .faq-item {
+            margin-bottom: 16px;
+            border: 1px solid var(--gray-lighter);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: var(--beige);
+            border: none;
+            padding: 16px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--gray-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all var(--transition-normal);
+        }
+        
+        .faq-question:hover {
+            background: var(--blue-lighter);
+            color: var(--blue-primary);
+        }
+        
+        .faq-question::after {
+            content: '▼';
+            font-size: 0.85rem;
+            transition: transform var(--transition-normal);
+        }
+        
+        .faq-question.active::after {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-normal);
+            background: white;
+        }
+        
+        .faq-answer.active {
+            max-height: 1000px;
+        }
+        
+        .faq-answer-content {
+            padding: 18px 20px;
+            color: var(--gray);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        /* Blessing Section */
+        .blessing-section {
+            background: linear-gradient(135deg, var(--blue-lighter) 0%, var(--beige) 100%);
+            text-align: center;
+            padding: var(--spacing-xl) 0;
+        }
+        
+        .blessing-content {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border: 2px solid var(--blue-lighter);
+        }
+        
+        .blessing-title {
+            font-size: 1.5rem;
+            color: var(--blue-primary);
+            margin-bottom: 24px;
+        }
+        
+        .blessing-text {
+            font-size: 1rem;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        
+        .blessing-signature {
+            font-style: italic;
+            color: var(--blue-primary);
+            margin-top: 24px;
+            font-size: 1.05rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--footer-dark);
+            color: rgba(255,255,255,0.9);
+            padding: var(--spacing-xl) 0 var(--spacing-md);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: var(--spacing-md);
+            font-size: 1.2rem;
+        }
+        
+        .footer-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-social a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color var(--transition-normal);
+            font-size: 0.95rem;
+        }
+        
+        .footer-social a:hover {
+            color: var(--blue-light);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color var(--transition-normal);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color var(--transition-normal);
+        }
+        
+        .footer-contact-item:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        
+        .copyright {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+        }
+        
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 58px;
+            height: 58px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid var(--blue-primary);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            z-index: 100;
+            font-size: 1.8rem;
+            color: var(--blue-primary);
+        }
+        
+        .scroll-top:hover {
+            background: var(--blue-primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(112, 169, 218, 0.3);
+        }
+        
+        .scroll-top.visible {
+            display: flex;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 12px;
+            position: relative;
+        }
+        
+        .modal-content h2 {
+            font-size: 1.5rem;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray);
+            line-height: 1;
+        }
+        
+        .modal-close:hover {
+            color: var(--blue-primary);
+        }
+        
+        .messenger-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                flex-direction: column !important;
+                align-items: flex-start;
+                padding-left: 50px;
+            }
+            
+            .timeline-content {
+                width: 100%;
+            }
+            
+            .timeline-dot {
+                left: 20px;
+                transform: none;
+            }
+            
+            .ecosystem-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .greeting-text {
+                font-size: 1.8rem;
+                padding: 20px;
+            }
+            
+            .logo-text {
+                font-size: 1.2rem;
+            }
+            
+            .social-links {
+                display: none;
+            }
+            
+            .order-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .carousel-item {
+                flex: 0 0 280px;
+                height: 350px;
+            }
+            
+            .community-features {
+                padding: 24px;
+            }
+            
+            .community-feature {
+                flex-direction: column;
+                gap: 12px;
+                padding: 20px 0;
+            }
+            
+            .feature-icon {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Overlay -->
+    <div id="greeting-overlay">
+        <div class="greeting-text">
+            السلام عليكم ورحمة الله وبركاته<br>
+            сёстры!
+        </div>
+    </div>
+    
+    <!-- Navigation Menu -->
+    <nav class="nav-menu" id="navMenu">
+        <button class="nav-close" id="navClose">&times;</button>
+        <h3>Навигация</h3>
+        <ul>
+            <li><a href="#hero">О бренде</a></li>
+            <li><a href="#timeline">Моя история</a></li>
+            <li><a href="#moments">Моменты из сторис</a></li>
+            <li><a href="#community">Сообщество</a></li>
+            <li><a href="#clothing">Каталог одежды</a></li>
+            <li><a href="#order">Как заказать</a></li>
+            <li><a href="#partnership">Партнёрство</a></li>
+            <li><a href="#club127">Club 127</a></li>
+            <li><a href="#faq">Частые вопросы</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">
+                <div class="logo-icon"></div>
+                <span class="logo-text">SHOWROOM MARYAM</span>
+            </a>
+            
+            <div class="header-right">
+                <div class="social-links">
+                    <a href="https://t.me/muslim_odezhda_maryam" aria-label="Telegram" title="Telegram">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.308-.346-.11l-6.4 4.02-2.76-.918c-.6-.187-.612-.6.125-.89l10.782-4.156c.5-.18.94.12.78.88z"/>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/79677474041" aria-label="WhatsApp" title="WhatsApp">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                    </a>
+                    <a href="https://vk.com/musulmanskie_platya" aria-label="VKontakte" title="VKontakte">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.492.593-.492h1.744c.44 0 .61.203.78.678.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.492.763-.492h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.78 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/>
+                        </svg>
+                    </a>
+                    <a href="https://ru.pinterest.com/musulmanskaya__odezhda/" aria-label="Pinterest" title="Pinterest">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.youtube.com/@ShowroomMaryam" aria-label="YouTube" title="YouTube">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                </div>
+                
+                <button class="menu-btn" id="menuBtn" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Showroom Maryam — семья мусульманок, где мы растём вместе</h1>
+                <p class="hero-subtitle">Приветствую, сестра, меня зовут Марьям. Я мусульманка-интроверт, живущая в селе. 6 лет назад я начала свой путь с полного нуля...</p>
+                <p class="hero-lead">После аварии, не зная даже как создать пароль, я создала бизнес без лица, который работает в полуавтоматическом режиме. Теперь помогаю сёстрам пройти их путь быстрее.</p>
+                <div class="scroll-indicator">
+                    ↓ Листай вниз, чтобы узнать, как я прошла этот путь за 6 лет
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Timeline Section -->
+    <section id="timeline" class="section-lg timeline-section">
+        <div class="container">
+            <div class="timeline-header">
+                <h2>Моя история трансформации</h2>
+                <p>От аварии и нулевого знания технологий до автоматизированной экосистемы бизнеса</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2019</div>
+                        <h3>Авария и новое начало</h3>
+                        <p>После серьезной аварии, во время восстановления, получила первый ноутбук. Не знала даже как создать пароль. Использовала это время для обучения — и это изменило всё.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <h3>Первые шаги в бизнесе</h3>
+                        <p>Запустила первый Telegram-канал. Одна подписчица. Начала сотрудничество с производителем мусульманской одежды из Дагестана.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2021-2022</div>
+                        <h3>Системы и рост</h3>
+                        <p>Изучила автоматизацию, настроила рассылки, создала первые воронки. База контактов выросла до 20 000 человек. Поняла силу систем.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023</div>
+                        <h3>Расширение и сообщество</h3>
+                        <p>Запустила множественные направления, создала экосистему подгрупп, вышла на стабильный доход. Родилось "Уютное пространство мусульманок".</p>
+                        <a href="#community" class="btn" style="margin-top: 16px;">Вступить в сообщество →</a>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <h3>Технологический прорыв</h3>
+                        <p>Инвестировала 150-180 тыс.₽ в разработку собственного бота и обучение команды. Начала работать с ИИ для максимальной автоматизации.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2025</div>
+                        <h3>Club 127 и новая эра</h3>
+                        <p>Запустила Club 127 — закрытый клуб для тех, кто хочет работать в 10 раз быстрее с помощью ИИ. Автоматизация всего, что можно автоматизировать.</p>
+                        <a href="https://t.me/club127" class="btn" style="margin-top: 16px;">Узнать о Club 127 →</a>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2026</div>
+                        <h3>Цель: 1 миллион в месяц</h3>
+                        <p>Через комплексную экосистему автоматизированных бизнес-направлений. База 40 000+ контактов. Помогаю сёстрам пройти свой путь быстрее.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+            
+            <div class="timeline-cta">
+                <a href="#community" class="btn btn-large btn-primary">Присоединиться к сообществу →</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Carousel Section -->
+    <section id="moments" class="carousel-section">
+        <div class="carousel-header">
+            <div class="container">
+                <h2>Моменты из моих историй</h2>
+                <p class="carousel-subtitle">Заглядывайте в мои истории, где я делюсь жизнью, вдохновением и новинками</p>
+            </div>
+        </div>
+        <div class="carousel-wrapper" id="carouselWrapper">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-item">Момент 1</div>
+                <div class="carousel-item">Момент 2</div>
+                <div class="carousel-item">Момент 3</div>
+                <div class="carousel-item">Момент 4</div>
+                <div class="carousel-item">Момент 5</div>
+                <div class="carousel-item">Момент 6</div>
+                <div class="carousel-item">Момент 7</div>
+                <div class="carousel-item">Момент 8</div>
+                <div class="carousel-item">Момент 9</div>
+                <div class="carousel-item">Момент 10</div>
+                <div class="carousel-item">Момент 1</div>
+                <div class="carousel-item">Момент 2</div>
+                <div class="carousel-item">Момент 3</div>
+                <div class="carousel-item">Момент 4</div>
+                <div class="carousel-item">Момент 5</div>
+                <div class="carousel-item">Момент 6</div>
+                <div class="carousel-item">Момент 7</div>
+                <div class="carousel-item">Момент 8</div>
+                <div class="carousel-item">Момент 9</div>
+                <div class="carousel-item">Момент 10</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Community Section -->
+    <section id="community" class="section-lg community-section">
+        <div class="container">
+            <div class="community-header">
+                <h2>Место, где каждая сестра чувствует себя как дома</h2>
+                <p class="community-subtitle">Telegram-сообщество, где мы поддерживаем друг друга, развиваемся духовно и находим возможности для халяльного заработка из дома</p>
+                <p class="community-intro">Присоединяйтесь к нашему закрытому сообществу сестёр, где мы:</p>
+            </div>
+            
+            <div class="community-features">
+                <div class="community-feature">
+                    <div class="feature-icon">🕌</div>
+                    <div class="feature-content">
+                        <h3 class="feature-title">Читаем Коран вместе и поддерживаем друг друга</h3>
+                        <p class="feature-text">30-дневный марафон — каждая читает в своём темпе, но мы побеждаем лень вместе. Реакции и поддержка сестёр мотивируют не пропускать ни дня</p>
+                    </div>
+                </div>
+                
+                <div class="community-feature">
+                    <div class="feature-icon">💕</div>
+                    <div class="feature-content">
+                        <h3 class="feature-title">Находим настоящих сестёр и тёплую атмосферу</h3>
+                        <p class="feature-text">Знакомства, болталка, сестринский шкаф взаимопомощи — закрытое пространство, где можно поделиться радостью, получить поддержку в трудный момент и найти подруг по всей России</p>
+                    </div>
+                </div>
+                
+                <div class="community-feature">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-content">
+                        <h3 class="feature-title">Получаем доступ к реальным возможностям халяльного заработка</h3>
+                        <p class="feature-text">Прямые контакты производителей одежды и товаров без наценок, совместные закупы, готовые выкройки для шитья, проверенные схемы заработка — всё для старта бизнеса из дома</p>
+                    </div>
+                </div>
+                
+                <div class="community-feature">
+                    <div class="feature-icon">🌱</div>
+                    <div class="feature-content">
+                        <h3 class="feature-title">Развиваемся в быту и бизнесе без выгорания</h3>
+                        <p class="feature-text">От нашумевшего рецепта чудо-шампуня до готовых статусов для бизнеса (STATUS PRO) — практичные решения для жизни мусульманки, которая совмещает семью, поклонение и саморазвитие</p>
+                    </div>
+                </div>
+                
+                <div class="community-feature">
+                    <div class="feature-icon">🤝</div>
+                    <div class="feature-content">
+                        <h3 class="feature-title">Задаём вопросы и получаем конкретные ответы</h3>
+                        <p class="feature-text">Топик "Вопрос-Ответ", где Марьям лично делится 6-летним опытом, а опытные сёстры помогают советом — никаких абстрактных рекомендаций, только проверенные схемы</p>
+                    </div>
+                </div>
+                
+                <div class="community-feature">
+                    <div class="feature-icon">🎁</div>
+                    <div class="feature-content">
+                        <h3 class="feature-title">Доступ ко всему бесплатно и навсегда</h3>
+                        <p class="feature-text">Все топики, материалы, контакты поставщиков, рецепты и поддержка — без скрытых платежей, без давления. Вступаешь один раз — остаёшься с нами на всю жизнь</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="community-cta">
+                <a href="https://t.me/muslimah_club" class="btn btn-large btn-primary">Присоединиться бесплатно →</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Clothing Carousel Section -->
+    <section id="clothing" class="section clothing-section">
+        <div class="container">
+            <div class="clothing-header">
+                <h2>Одежда по Шариату от дагестанского производителя</h2>
+                <p>6 лет стабильной работы — 500+ моделей, личный подбор, оптовые цены без наценок</p>
+            </div>
+            
+            <div class="carousel-wrapper">
+                <div class="carousel-track">
+                    <div class="carousel-item">Платье 1</div>
+                    <div class="carousel-item">Платье 2</div>
+                    <div class="carousel-item">Абая 1</div>
+                    <div class="carousel-item">Хиджаб 1</div>
+                    <div class="carousel-item">Платье 3</div>
+                    <div class="carousel-item">Абая 2</div>
+                    <div class="carousel-item">Платье 4</div>
+                    <div class="carousel-item">Хиджаб 2</div>
+                    <div class="carousel-item">Платье 5</div>
+                    <div class="carousel-item">Абая 3</div>
+                    <div class="carousel-item">Платье 1</div>
+                    <div class="carousel-item">Платье 2</div>
+                    <div class="carousel-item">Абая 1</div>
+                    <div class="carousel-item">Хиджаб 1</div>
+                    <div class="carousel-item">Платье 3</div>
+                    <div class="carousel-item">Абая 2</div>
+                    <div class="carousel-item">Платье 4</div>
+                    <div class="carousel-item">Хиджаб 2</div>
+                    <div class="carousel-item">Платье 5</div>
+                    <div class="carousel-item">Абая 3</div>
+                </div>
+            </div>
+            
+            <p class="clothing-note">Это лишь малая часть каталога.<br>500+ моделей, актуальные цены и новинки каждый день — в Telegram-канале</p>
+            
+            <div class="clothing-cta">
+                <a href="https://t.me/muslim_odezhda_maryam" class="btn btn-large btn-primary">Перейти в Telegram →</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How to Order Section -->
+    <section id="order" class="section-lg order-section">
+        <div class="container">
+            <div class="order-header">
+                <h2>Три простых шага до вашего заказа</h2>
+            </div>
+            
+            <div class="order-steps">
+                <div class="order-step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Выберите в живом каталоге</h3>
+                    <p class="step-text">Заходите в наш Telegram или ВКонтакте, где каждый день публикуются новинки — выбирайте то, что понравилось</p>
+                    <a href="https://t.me/muslim_odezhda_maryam" class="step-link">Перейти в каталог →</a>
+                </div>
+                
+                <div class="order-step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Напишите мне в любой мессенджер</h3>
+                    <p class="step-text">Обсудим все детали индивидуально: размер, длину, особенности для кормящих — всё под вас</p>
+                </div>
+                
+                <div class="order-step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Отправка уже на следующий день</h3>
+                    <p class="step-text">Отправляем посылки каждый день — оформили сегодня, завтра уже в пути. Оплата сразу или частями через Яндекс.Сплит</p>
+                    <a href="#" class="step-link" onclick="openManufacturerModal(); return false;">О нашем производителе ℹ️</a>
+                </div>
+            </div>
+            
+            <div class="order-buttons">
+                <button class="btn btn-large btn-primary" onclick="openMessageSelector()">🔵 Написать мне</button>
+                <a href="https://t.me/reviews_folder" class="btn btn-large">⚪ Посмотреть отзывы →</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Manufacturer Modal -->
+    <div id="manufacturerModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeManufacturerModal()">&times;</button>
+            <h2 style="color: var(--blue-primary); margin-bottom: 24px;">Дагестанская фабрика, где работают сёстры</h2>
+            
+            <div style="background: var(--beige); padding: 20px; border-radius: 8px; margin-bottom: 24px; text-align: center; color: var(--gray);">
+                [МЕСТО ПОД ВИДЕО О ФАБРИКЕ]
+            </div>
+            
+            <div style="line-height: 1.8;">
+                <p style="margin-bottom: 16px;"><strong>📍 Город Каспийск, Республика Дагестан</strong><br>
+                Здесь на производстве работают сёстры-мусульманки, которые вручную отшивают каждое изделие</p>
+                
+                <p style="margin-bottom: 16px;"><strong>🧵 6 лет стабильной работы вместе</strong><br>
+                С 2019 года я сотрудничаю с этой фабрикой — проверенное качество</p>
+                
+                <p style="margin-bottom: 16px;"><strong>👗 Индивидуальный подход к каждому заказу</strong><br>
+                Любые размеры, любая длина, особенности для кормящих мам</p>
+                
+                <p style="margin-bottom: 16px;"><strong>✅ Полное соответствие Шариату</strong><br>
+                Скромные фасоны, качественные ткани</p>
+                
+                <p style="margin-bottom: 16px;"><strong>⚡ Ежедневная отправка заказов</strong><br>
+                Оформили сегодня, завтра уже отправили</p>
+                
+                <p><strong>🎨 Огромный каталог — 500+ моделей</strong><br>
+                Платья, абаи, хиджабы, новинки каждый день</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Message Selector Modal -->
+    <div id="messageSelector" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <button class="modal-close" onclick="closeMessageSelector()">&times;</button>
+            <h2 style="color: var(--blue-primary); margin-bottom: 24px;">Выберите мессенджер</h2>
+            <div class="messenger-buttons">
+                <a href="https://t.me/muslim_odezhda_maryam" class="btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.308-.346-.11l-6.4 4.02-2.76-.918c-.6-.187-.612-.6.125-.89l10.782-4.156c.5-.18.94.12.78.88z"/>
+                    </svg>
+                    Telegram
+                </a>
+                <a href="https://wa.me/79677474041" class="btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.25 19c-1.16 0-2.265-.248-3.264-.695l-3.736.983.998-3.648A6.74 6.74 0 015.5 12.25C5.5 8.52 8.52 5.5 12.25 5.5s6.75 3.02 6.75 6.75-3.02 6.75-6.75 6.75z"/>
+                    </svg>
+                    WhatsApp
+                </a>
+                <a href="https://vk.com/musulmanskie_platya" class="btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm6.025 13.345c.552.554 1.137 1.075 1.631 1.686.22.272.428.554.587.867.226.446.021.938-.372.965l-2.425-.001c-.626.052-1.126-.2-1.546-.627z"/>
+                    </svg>
+                    ВКонтакте
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Ecosystem Section -->
+    <section id="partnership" class="section-lg ecosystem-section">
+        <div class="container">
+            <div class="ecosystem-header">
+                <h2>Два пути к свободе и доходу</h2>
+                <p class="ecosystem-subtitle">Выбирайте своё направление или комбинируйте оба для максимального результата</p>
+            </div>
+            
+            <div class="ecosystem-cards">
+                <!-- Card 1: Partnership -->
+                <div class="ecosystem-card" id="club127">
+                    <span class="card-badge">⭐ Эксклюзивный доступ</span>
+                    <h3 class="card-title">Партнёрство с производителем мусульманской женской одежды</h3>
+                    <p class="card-subtitle">Сотрудничаю с этой фабрикой более 6 лет. Получите такие же условия, как у меня — заказ от 1 вещи по оптовым ценам и моё сопровождение</p>
+                    
+                    <div class="card-price">
+                        4,500₽
+                        <span class="card-price-period">навсегда</span>
+                    </div>
+                    
+                    <ul class="card-features">
+                        <li><strong>Прямой номер производителя</strong> — Связь с менеджерами фабрики без посредников</li>
+                        <li><strong>Минимальный заказ от 1 штуки</strong> — У других клиентов минимум десятки и сотни вещей</li>
+                        <li><strong>Оптовые цены (-70%)</strong> — То, что стоит 5000₽ — покупаете за 1500₽</li>
+                        <li><strong>Моя личная поддержка</strong> — Инструкции, консультации, помощь на всех этапах</li>
+                        <li><strong>Начните бизнес без вложений в товар</strong> — Работайте под заказ: Никаких складов и замороженных денег</li>
+                        <li><strong>Надёжный и быстроразвивающийся производитель</strong> — Фабрика постоянно расширяется, внедряет новые технологии и обновляет коллекции</li>
+                    </ul>
+                    
+                    <div class="card-ideal">
+                        <strong>Идеально для:</strong><br>
+                        • Покупки одежды для себя с максимальной выгодой<br>
+                        • Запуска бизнеса по продаже мусульманской одежды
+                    </div>
+                    
+                    <button class="btn btn-large btn-primary card-button" onclick="handlePurchase('partner')">Получить партнёрство →</button>
+                    
+                    <p class="card-installment">💳 Рассрочка: 2 × 2,250₽ через Яндекс.Сплит</p>
+                </div>
+                
+                <!-- Card 2: Club 127 -->
+                <div class="ecosystem-card">
+                    <h3 class="card-title">Club 127: От выгорания к свободе</h3>
+                    <p class="card-subtitle">Освойте ИИ и работайте в 10 раз быстрее. Закрытый клуб для тех, кто устал выбирать между работой и жизнью</p>
+                    
+                    <ul class="card-features">
+                        <li><strong>📚 Библиотека виртуальных помощников</strong> — Превратите 8-часовой рабочий день в 50 минут. 30+ помощников, которые превращают ИИ в персонального эксперта мирового уровня</li>
+                        <li><strong>🎁 Еженедельный розыгрыш Perplexity Pro</strong> — Каждое воскресенье 1 член клуба получает годовую подписку (20,000₽)</li>
+                        <li><strong>💬 Поддержка и обучение</strong> — Статьи для новичков, инструкции по работе с ИИ</li>
+                        <li><strong>🎨 Готовые промпты для вирусного контента</strong> — Рецепты контента, которые собирают сотни тысяч просмотров</li>
+                        <li><strong>🛠️ Витрина готовых решений</strong> — Персональные автоматизации под ключ, которые меняют правила игры</li>
+                    </ul>
+                    
+                    <div class="card-ideal">
+                        <strong>Идеально для:</strong><br>
+                        • Предпринимателей, которые тонут в рутине<br>
+                        • Блогеров, которые создают контент ежедневно<br>
+                        • Мам в декрете, совмещающих детей и заработок<br>
+                        • Всех, кто хочет работать быстрее и эффективнее
+                    </div>
+                    
+                    <button class="btn btn-large btn-primary card-button" onclick="window.open('https://t.me/club127', '_blank')">Забронировать место →</button>
+                </div>
+            </div>
+            
+            <div class="ecosystem-divider">
+                <span class="ecosystem-warning">⚠️ Через год будет два типа людей:</span><br>
+                Те, кто освоил ИИ и недосягаем для конкурентов<br>
+                И те, кто всё ещё "изучает" и навсегда отстал
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section id="faq" class="section-lg faq-section">
+        <div class="container">
+            <div class="faq-header">
+                <h2>Остались вопросы?</h2>
+                <p class="faq-subtitle">Ответы на самое важное — нажмите на вопрос, чтобы увидеть ответ</p>
+            </div>
+            
+            <div class="faq-container">
+                <!-- Clothing FAQ -->
+                <div class="faq-category">
+                    <h3 class="faq-category-title">Об одежде</h3>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            🔸 Можно купить в розницу?
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Да, можно.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            🔸 У вас есть доставка?
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Да, доставка по всему миру! Доставка осуществляется различными способами, включая курьерскую доставку, автобусы, маршрутки, почтовые службы и транспортные компании.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            🔸 Сколько стоит доставка?
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Стоимость зависит от веса посылки. Цена определяется на почте, в среднем ±400 рублей.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            🔸 Откуда ваш товар?
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Швейный цех находится в Дагестане, г. Каспийск.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            🔸 У вас товар в наличии?
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Да, весь товар в наличии. Если какой-то товар сегодня закончится, его через несколько дней сошьют снова.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            🔸 Какие есть дополнительные опции?
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Да! Можно регулировать длину и ширину у платья. Цена будет ±300 рублей к стоимости заказа. Добавление карманов и молнии для кормящих грудью на любые платья. А также при заказе указывайте свой рост и потом не придется подшивать :)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Club 127 FAQ -->
+                <div class="faq-category">
+                    <h3 class="faq-category-title">О Club 127</h3>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            🔸 💰 Что конкретно я получу за свои деньги?
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                ✅ Доступ к 30+ виртуальным помощникам, которые работают на вас 24/7<br>
+                                ✅ Быстрый старт за 15 минут — результат уже в первые минуты после оплаты<br>
+                                ✅ Инструменты для взрывного роста соцсетей/бизнеса<br>
+                                ✅ Проверенные шаблоны для создания вирусного визуального контента<br>
+                                ✅ Витрина готовых решений со скидками для членов клуба<br>
+                                ✅ Доступ к заказу персональных автоматизаций
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            🔸 🤔 Я не технарь. Смогу разобраться?
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                100% ДА! Сложнее заказать пиццу, чем использовать наши инструменты. Никакого программирования — только кнопка "Старт". 95% пользователей получают первый результат за 15 минут.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            🔸 🚀 Когда я увижу первые результаты?
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                В первые же минуты после оплаты! Выбираете помощника, даете первую задачу — и пока вы допиваете кофе, работа уже сделана. К концу первого дня вы уже не представляете, как работали по-старому.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            🔸 ⏰ Какая цена членства?
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                КРИТИЧЕСКИ ВАЖНО: Всего 20 мест по 500₽! Ваша цена фиксируется НАВСЕГДА. Отписались — попадете в карантин на 90 дней. Сегодняшние 500₽ = доступ к решениям на миллионы. Завтрашние 2000₽ = та же ценность, но вы уже упустили 90 дней преимущества.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Blessing Section -->
+    <section class="blessing-section">
+        <div class="container">
+            <div class="blessing-content">
+                <h3 class="blessing-title">💫 Каждый большой путь начинается с маленького шага</h3>
+                
+                <p class="blessing-text">Всевышний не даёт испытание сильнее, чем вы можете выдержать. Если перед вами трудность — значит, в вас есть сила её преодолеть. Каждое падение учит вставать сильнее.</p>
+                
+                <p class="blessing-text">Не ждите идеального момента. Не бойтесь ошибок. Начните с того, что есть сейчас — Всевышний откроет путь тем, кто делает.</p>
+                
+                <p class="blessing-text">Я прошла путь от абсолютного нуля до того, что имею сейчас. И если у меня получилось — получится и у вас, ин ша Аллах.</p>
+                
+                <p class="blessing-signature">Барака Ллаху фикум, дорогие сёстры 🌸</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-content">
+                <!-- About -->
+                <div class="footer-section">
+                    <h3>Showroom Maryam</h3>
+                    <p class="footer-text">Экосистема для мусульманок: качественная одежда от дагестанского производителя и Club 127 для автоматизации бизнеса через ИИ.</p>
+                    <div class="footer-social">
+                        <a href="https://t.me/muslim_odezhda_maryam">Telegram</a> |
+                        <a href="https://wa.me/79677474041">WhatsApp</a> |
+                        <a href="https://vk.com/musulmanskie_platya">VK</a> |
+                        <a href="https://ru.pinterest.com/musulmanskaya__odezhda/">Pinterest</a> |
+                        <a href="https://www.youtube.com/@ShowroomMaryam">YouTube</a>
+                    </div>
+                </div>
+                
+                <!-- Contacts -->
+                <div class="footer-section">
+                    <h3>Связаться со мной</h3>
+                    <a href="https://t.me/muslim_odezhda_maryam" class="footer-contact-item">📱 Telegram</a>
+                    <a href="https://wa.me/79677474041" class="footer-contact-item">💬 WhatsApp</a>
+                    <a href="https://vk.com/musulmanskie_platya" class="footer-contact-item">🌐 ВКонтакте</a>
+                    <p style="margin-top: 20px; font-size: 0.85rem; color: rgba(255,255,255,0.7);">
+                        📍 Отправки из: г. Каспийск, Дагестан<br>
+                        🚚 Доставка: по всему миру
+                    </p>
+                </div>
+                
+                <!-- Projects -->
+                <div class="footer-section">
+                    <h3>Присоединяйтесь</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://t.me/muslim_odezhda_maryam">👗 Каталог одежды</a></li>
+                        <li><a href="https://t.me/muslimah_club">🌸 Уютное пространство</a></li>
+                        <li><a href="https://t.me/club127">🤖 Club 127</a></li>
+                        <li><a href="https://t.me/reviews_folder">💬 Отзывы</a></li>
+                        <li><a href="https://t.me/addstickers/Maryam_Showroom">🎁 Стикер-пак</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Info -->
+                <div class="footer-section">
+                    <h3>Информация</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="openManufacturerModal(); return false;">📄 О производителе</a></li>
+                        <li><a href="#">📄 Документы Showroom Maryam</a></li>
+                        <li><a href="#">📄 Документы Club 127</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2025 Showroom Maryam. Халяльный бизнес из дома.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">↑</div>
+    
+    <script>
+        // Welcome Overlay
+        window.addEventListener('DOMContentLoaded', () => {
+            const firstVisit = localStorage.getItem('firstVisit');
+            
+            if (!firstVisit) {
+                const overlay = document.getElementById('greeting-overlay');
+                overlay.style.display = 'flex';
+                
+                setTimeout(() => {
+                    overlay.style.opacity = '1';
+                }, 100);
+                
+                setTimeout(() => {
+                    overlay.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        overlay.style.display = 'none';
+                        localStorage.setItem('firstVisit', 'false');
+                    }, 500);
+                }, 2500);
+            }
+        });
+        
+        // Navigation Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navMenu = document.getElementById('navMenu');
+        const navClose = document.getElementById('navClose');
+        
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            navMenu.classList.add('active');
+        });
+        
+        navClose.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+        });
+        
+        // Close menu on link click
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Close menu on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+            }
+        });
+        
+        // Close menu on outside click
+        document.addEventListener('click', (e) => {
+            if (navMenu.classList.contains('active') && 
+                !navMenu.contains(e.target) && 
+                e.target !== menuBtn &&
+                !menuBtn.contains(e.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+        
+        // Manufacturer Modal
+        function openManufacturerModal() {
+            document.getElementById('manufacturerModal').style.display = 'flex';
+        }
+        
+        function closeManufacturerModal() {
+            document.getElementById('manufacturerModal').style.display = 'none';
+        }
+        
+        document.getElementById('manufacturerModal').addEventListener('click', (e) => {
+            if (e.target.id === 'manufacturerModal') {
+                closeManufacturerModal();
+            }
+        });
+        
+        // Message Selector Modal
+        function openMessageSelector() {
+            document.getElementById('messageSelector').style.display = 'flex';
+        }
+        
+        function closeMessageSelector() {
+            document.getElementById('messageSelector').style.display = 'none';
+        }
+        
+        document.getElementById('messageSelector').addEventListener('click', (e) => {
+            if (e.target.id === 'messageSelector') {
+                closeMessageSelector();
+            }
+        });
+        
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const isActive = button.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.faq-question').forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.nextElementSibling.classList.remove('active');
+                });
+                
+                // Toggle current item
+                if (!isActive) {
+                    button.classList.add('active');
+                    button.nextElementSibling.classList.add('active');
+                }
+            });
+        });
+        
+        // Carousel drag functionality
+        const carouselWrappers = document.querySelectorAll('.carousel-wrapper');
+        
+        carouselWrappers.forEach(wrapper => {
+            const track = wrapper.querySelector('.carousel-track');
+            let isDragging = false;
+            let startPos = 0;
+            let currentTranslate = 0;
+            let prevTranslate = 0;
+            
+            wrapper.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                startPos = e.pageX;
+                track.style.animationPlayState = 'paused';
+                wrapper.style.cursor = 'grabbing';
+                e.preventDefault();
+            });
+            
+            wrapper.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                e.preventDefault();
+                const currentPosition = e.pageX;
+                currentTranslate = prevTranslate + currentPosition - startPos;
+            });
+            
+            wrapper.addEventListener('mouseup', () => {
+                if (!isDragging) return;
+                isDragging = false;
+                prevTranslate = currentTranslate;
+                track.style.animationPlayState = 'running';
+                wrapper.style.cursor = 'grab';
+            });
+            
+            wrapper.addEventListener('mouseleave', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    prevTranslate = currentTranslate;
+                    track.style.animationPlayState = 'running';
+                    wrapper.style.cursor = 'grab';
+                }
+            });
+            
+            // Touch events for mobile
+            wrapper.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                startPos = e.touches[0].clientX;
+                track.style.animationPlayState = 'paused';
+            });
+            
+            wrapper.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                const currentPosition = e.touches[0].clientX;
+                currentTranslate = prevTranslate + currentPosition - startPos;
+            });
+            
+            wrapper.addEventListener('touchend', () => {
+                if (!isDragging) return;
+                isDragging = false;
+                prevTranslate = currentTranslate;
+                track.style.animationPlayState = 'running';
+            });
+        });
+        
+        // Scroll to Top Button
+        const scrollTop = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+        
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Purchase Handler
+        function handlePurchase(type) {
+            if (type === 'partner') {
+                alert('Функция оплаты партнёрства будет добавлена после настройки платёжной системы');
+            } else {
+                alert('Функция оплаты будет добавлена после настройки платёжной системы');
+            }
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.length > 1) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html
